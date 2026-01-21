@@ -1,0 +1,86 @@
+= Covenant Code Landing Service — Документация =
+
+== 1. Общая информация ==
+
+Проект **covenant-code-landing-service** — это backend для лендинга на **Spring Boot 4.0.0** с базой данных **PostgreSQL**.  
+
+Используемые технологии:
+
+* **Java 21** (Amazon Corretto 21 LTS)
+* **Spring Boot 4.x** (WebMVC, Security, H2 для локальной разработки)
+* **Maven** — сборка проекта
+* **Docker + Docker Compose** — контейнеризация
+* **PostgreSQL 16** — база данных
+* **Lombok** — генерация boilerplate-кода
+
+== 2. Структура проекта ==
+
+Проект имеет следующую файловую структуру:
+
+```
+covenant-code-landing-service/
+│
+├─ src/ # Исходный код проекта
+├─ pom.xml # Maven зависимости
+├─ Dockerfile # Сборка и запуск контейнера
+├─ docker-compose.yml # Docker Compose окружение
+├─ credential.env # Переменные окружения
+├─ HELP.md # Эта документация
+```
+
+== 3. Maven (pom.xml) ==
+
+=== 3.1 Зависимости ===
+
+{| class="wikitable"
+! Категория !! Артефакт !! Назначение
+|-
+| Spring Boot Core || spring-boot-starter-webmvc || MVC, контроллеры, REST API
+|-
+| Databases || spring-boot-starter-data-jpa || JPA, работа с базой
+|-
+| Databases || spring-boot-h2console || Консоль H2 для dev
+|-
+| Databases || com.h2database:h2 || In-memory БД для локальной разработки
+|-
+| Databases || org.postgresql:postgresql || Драйвер PostgreSQL
+|-
+| Lombok || org.projectlombok:lombok || Генерация getter/setter, toString, builder
+|-
+| Testing || spring-boot-starter-security-test || Тесты Spring Security
+|-
+| Testing || spring-boot-starter-webmvc-test || Тестирование MVC
+|}
+
+=== 3.2 Build Plugins ===
+
+{| class="wikitable"
+! Плагин !! Назначение
+|-
+| maven-compiler-plugin || Подключение Lombok для аннотаций
+|-
+| spring-boot-maven-plugin || Сборка fat JAR, исключение Lombok из финального артефакта
+|}
+
+== 4. Docker и Docker Compose ==
+
+* **Dockerfile** — сборка контейнера приложения
+* **docker-compose.yml** — локальное окружение:
+  * **app** — наш Spring Boot сервис
+  * **postgres** — база данных PostgreSQL 16
+* **credential.env** — переменные окружения для подключения к БД
+* Образ запускается командой:
+```bash
+docker compose up --build
+```
+== 5. Примечания ==
+
+* Используется единая структура пакетов для контроллеров, сервисов, репозиториев и DTO.
+
+* Локальная разработка использует H2.
+
+* Для продакшена подключается PostgreSQL.
+
+* Lombok уменьшает boilerplate-код.
+
+* Maven гарантирует reproducible build и создает app.jar.
