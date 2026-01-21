@@ -1,0 +1,96 @@
+= Maven + структура проекта =
+
+== 1. Назначение ==
+
+Документ описывает требования к настройке сборки Maven и базовой структуры проекта.
+
+Цели:
+
+* Обеспечить единообразную структуру проекта
+* Настроить корректную сборку Spring Boot приложения
+* Обеспечить воспроизводимость сборки
+
+== 2. Область применения ==
+
+Конфигурация применяется ко всем модулям проекта и к локальной/CI-сборке.
+
+{| class="wikitable"
+! Элемент !! Описание
+|-
+| pom.xml || Родительский POM проекта, содержащий все общие настройки
+|-
+| Структура пакетов || Базовая организация: entity, dto, service, controller, repository, config, exception, mapper
+|-
+| .editorconfig || Стандартизация форматирования кода
+|-
+| .gitignore || Исключение из репозитория временных файлов, IDE, build-artefacts
+|}
+
+== 3. Настройка Maven ==
+
+* Java compiler plugin:
+```xml
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-compiler-plugin</artifactId>
+    <version>3.11.0</version>
+    <configuration>
+        <source>21</source>
+        <target>21</target>
+    </configuration>
+</plugin>
+```
+* Surefire/Failsafe для unit и integration тестов
+
+spring-boot-maven-plugin для сборки fat-jar:
+```
+<plugin>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-maven-plugin</artifactId>
+    <configuration>
+        <finalName>app</finalName>
+    </configuration>
+</plugin>
+```
+* Build reproducibility: <finalName>covenant-code-landing-service</finalName>
+
+== 4. Структура проекта ==
+
+Предлагаемая базовая структура:
+```
+src/main/java/com/example/app/
+|-- config/
+|-- controller/
+|-- dto/
+|-- entity/
+|-- exception/
+|-- mapper/
+|-- repository/
+|-- service/
+src/main/resources/
+|-- application.yml
+|-- logback-spring.xml
+|-- static/
+|-- templates/
+src/test/java/com/example/app/
+```
+
+== 5. Критерии готовности ==
+
+* Проект успешно собирается командой:
+```
+./mvnw clean package
+```
+* Генерируется jar-файл: target/app.jar
+
+* Все пакеты созданы с пустыми классами/интерфейсами
+
+.editorconfig и .gitignore добавлены и настроены
+
+== 6. Рекомендации ==
+
+* Все новые пакеты и классы должны следовать базовой структуре
+
+* В POM не хардкодить версии Spring Boot/Java — использовать свойства родительского POM
+
+* Unit и integration тесты должны запускаться автоматически при сборке
