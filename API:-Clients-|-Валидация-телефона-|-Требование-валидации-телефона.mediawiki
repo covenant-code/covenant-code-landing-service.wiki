@@ -79,7 +79,7 @@
 
 === 4.3 Формат JSON-ошибки ===
 
-<syntaxhighlight lang="json">
+'''
 {
   "success": false,
   "error": {
@@ -90,7 +90,7 @@
     }
   }
 }
-</syntaxhighlight>
+'''
 
 === 4.4 Описание полей ошибки ===
 
