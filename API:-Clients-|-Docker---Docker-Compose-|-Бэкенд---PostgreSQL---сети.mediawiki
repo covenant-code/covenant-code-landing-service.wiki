@@ -1,0 +1,69 @@
+= Docker + Docker Compose =
+
+== 1. Назначение ==
+
+Документ описывает требования к контейнеризации приложения и локальной инфраструктуры с помощью Docker и Docker Compose.
+
+Цели:
+
+* Упрощение локального запуска и тестирования
+* Обеспечение изоляции приложения и базы данных
+* Подготовка к CI/CD и продакшн-деплою
+
+== 2. Область применения ==
+
+Конфигурация применяется ко всем средам разработки и тестирования, использующим Docker.
+
+{| class="wikitable"
+! Сервис !! Описание
+|-
+| app || Spring Boot приложение (JDK Amazon Corretto 21)
+|-
+| postgres || PostgreSQL 15 для хранения данных
+|}
+
+== 3. Требования к Dockerfile ==
+
+* Использовать multi-stage build
+* Базовый образ: `amazoncorretto:21`
+* Минимизировать размер финального образа
+* Настроить healthcheck для приложения
+* Приложение должно корректно стартовать и подключаться к PostgreSQL
+
+== 4. Требования к docker-compose.yml ==
+
+{| class="wikitable"
+! Сервис !! Параметры
+|-
+| app || build: Dockerfile
+|| environment: SPRING_PROFILES_ACTIVE=dev
+|| depends_on: postgres
+|| networks: backend
+|| healthcheck: проверка доступности HTTP-эндпоинта /actuator/health
+|-
+| postgres || image: postgres:15
+|| environment: POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD
+|| volumes: pgdata:/var/lib/postgresql/data
+|| networks: backend
+|}
+
+== 5. Networks и volumes ==
+
+* network: backend — все сервисы подключены к одной сети
+* volume: pgdata — хранение данных PostgreSQL, сохранение при перезапуске контейнера
+
+== 6. Задача и критерии готовности ==
+
+* Команда `docker compose up --build` должна полностью поднимать приложение с БД
+* Приложение автоматически подключается к PostgreSQL
+* Healthcheck показывает, что сервисы готовы
+* Логи и данные PostgreSQL сохраняются между перезапусками контейнеров
+
+== 7. Рекомендации для разработчиков ==
+
+* Все environment-переменные должны быть вынесены в `.env` файл
+* При изменении схемы БД использовать миграции Flyway/liquibase
+* Для проверки статуса healthcheck использовать:
+```bash
+docker compose ps
+```
