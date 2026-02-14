@@ -31,6 +31,7 @@ ru.covenant.code.landing.exceptions
 **Поля**:
 - `errorCode` (String) - код ошибки
 - `description` (String) - описание ошибки  
+- `message` (String) - сообщение  
 - `httpStatus` (HttpStatus) - HTTP статус
 - `details` (Object) - дополнительные данные
 
