@@ -150,13 +150,13 @@ void testQuickCreationMethods() {
 ### 4.4 Проверка деталей исключений
 ```java
 @Test
-void testExceptionDetails() {
-    UUID adminId = UUID.randomUUID();
-    AdminNotFoundException exception = (AdminNotFoundException) ExceptionFactory.adminNotFound(adminId);
-    
-    Map<?, ?> details = (Map<?, ?>) exception.getDetails();
-    assertThat(details).containsEntry("adminId", adminId.toString());
-}
+    void testExceptionDetails() {
+        UUID adminId = UUID.randomUUID();
+        AdminNotFoundException exception (AdminNotFoundException)ExceptionFactory.adminNotFound(adminId);
+
+        Map<String, String> details = (Map<String, String>) exception.getDetails();
+        assertThat(details).containsEntry("adminId", adminId.toString());
+    }
 ```
 
 **Критерии успеха**:
